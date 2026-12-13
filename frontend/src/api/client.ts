@@ -199,4 +199,24 @@ export const api = {
     }),
   exportUrl: (wsId: string, format: 'csv' | 'json' | 'html') =>
     `${API_BASE}/workspaces/${wsId}/reports/export?format=${format}`,
+
+  // Statistical Dashboard & Conversational IAM Assistant
+  statistics: (
+    wsId: string,
+    filters: { department?: string; system_id?: string; severity?: string; status?: string } = {}
+  ) => {
+    const clean: Record<string, string> = {};
+    Object.entries(filters).forEach(([k, v]) => {
+      if (v) clean[k] = v;
+    });
+    const qs = new URLSearchParams(clean).toString();
+    return request<any>(`/workspaces/${wsId}/analytics/statistics${qs ? `?${qs}` : ''}`);
+  },
+  assistantSuggestions: (wsId: string) =>
+    request<{ label: string; question: string }[]>(`/workspaces/${wsId}/assistant/suggestions`),
+  assistantQuery: (wsId: string, question: string) =>
+    request<any>(`/workspaces/${wsId}/assistant/query`, {
+      method: 'POST',
+      body: JSON.stringify({ question }),
+    }),
 };

@@ -688,3 +688,177 @@ table.data-table tbody tr:hover {
   justify-content: space-between;
   gap: 10px;
 }
+
+
+/* Conversational Copilot & Statistical Charts */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.suggestion-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.suggestion-chip:hover:not(:disabled) {
+  background: var(--accent-tint);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.copilot-answer {
+  border-left: 3px solid var(--accent-primary);
+}
+
+.copilot-question-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.narrative-box {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+.chart-card {
+  box-shadow: none;
+}
+
+.hbar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hbar-row {
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: inherit;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.hbar-row.clickable {
+  cursor: pointer;
+}
+
+.hbar-row.clickable:hover {
+  background: var(--bg-canvas);
+  border-color: var(--border-strong);
+}
+
+.hbar-row.selected {
+  background: var(--accent-tint);
+  border-color: var(--accent-primary);
+}
+
+.hbar-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hbar-track {
+  height: 10px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+
+.hbar-seg {
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+.vbar-chart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 10px;
+  align-items: end;
+  padding-top: 8px;
+}
+
+.vbar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 6px 4px;
+  background: transparent;
+  font-family: inherit;
+}
+
+.vbar-col.clickable {
+  cursor: pointer;
+}
+
+.vbar-col.clickable:hover {
+  background: var(--bg-canvas);
+  border-color: var(--border-strong);
+}
+
+.vbar-col.selected {
+  background: var(--accent-tint);
+  border-color: var(--accent-primary);
+}
+
+.vbar-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.vbar-track {
+  width: 34px;
+  height: 120px;
+  background: var(--bg-subtle);
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.vbar-fill {
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.25s ease;
+}
+
+.vbar-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+}

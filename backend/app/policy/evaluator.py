@@ -593,6 +593,9 @@ def persist_findings(
         details={"created": created, "updated": updated, "reopened": reopened, "resolved": resolved},
     )
     db.commit()
+    from app.graph.engine import graph_manager
+
+    graph_manager.invalidate(workspace_id)
     return {
         "total_detected": len(evaluated),
         "created": created,

@@ -8,7 +8,9 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Respon
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
+from app.analytics.statistics import compute_workspace_statistics
 from app.analytics.suite import compute_blast_radius, get_peer_group_comparison, run_anomaly_suite
+from app.assistant.engine import answer_conversational_query, get_suggested_questions
 from app.auth.security import (
     ActorContext,
     create_access_token,
@@ -1415,3 +1417,52 @@ def export_report_ep(
         media_type="text/html",
         headers={"Content-Disposition": f'inline; filename="iam-report-{ws_id[:8]}.html"'},
     )
+
+
+# ---------------------------------------------------------------------------
+# Statistical Dashboard & Conversational IAM Assistant
+# ---------------------------------------------------------------------------
+class AssistantQueryRequest(BaseModel):
+    question: str
+
+
+@router.get("/workspaces/{ws_id}/analytics/statistics")
+def workspace_statistics_ep(
+    ws_id: str,
+    department: str | None = Query(None),
+    system_id: str | None = Query(None),
+    severity: str | None = Query(None),
+    status: str | None = Query(None),
+    db: Session = Depends(get_db),
+    _actor: ActorContext = Depends(get_current_actor),
+) -> dict[str, Any]:
+    return compute_workspace_statistics(
+        db,
+        ws_id,
+        department=department,
+        system_id=system_id,
+        severity=severity,
+        status=status,
+    )
+
+
+@router.get("/workspaces/{ws_id}/assistant/suggestions")
+def assistant_suggestions_ep(
+    ws_id: str,
+    db: Session = Depends(get_db),
+    _actor: ActorContext = Depends(get_current_actor),
+) -> list[dict[str, str]]:
+    return get_suggested_questions(db, ws_id)
+
+
+@router.post("/workspaces/{ws_id}/assistant/query")
+def assistant_query_ep(
+    ws_id: str,
+    req: AssistantQueryRequest,
+    db: Session = Depends(get_db),
+    _actor: ActorContext = Depends(get_current_actor),
+) -> dict[str, Any]:
+    if not req.question.strip():
+        raise HTTPException(status_code=422, detail="Question cannot be empty")
+    return answer_conversational_query(db, ws_id, req.question)
+

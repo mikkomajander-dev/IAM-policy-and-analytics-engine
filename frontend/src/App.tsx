@@ -7,11 +7,13 @@ import {
   GitBranch,
   LayoutDashboard,
   Link2,
+  MessageSquareText,
   Plus,
   Sparkles,
 } from 'lucide-react';
 import { api, type WorkspaceItem } from './api/client';
 import { OverviewPage } from './pages/OverviewPage';
+import { AnalyticsCopilotPage } from './pages/AnalyticsCopilotPage';
 import { ExplorerPage } from './pages/ExplorerPage';
 import { IngestionPage } from './pages/IngestionPage';
 import { CorrelationPage } from './pages/CorrelationPage';
@@ -19,7 +21,7 @@ import { PolicyPage } from './pages/PolicyPage';
 import { AnomaliesPage } from './pages/AnomaliesPage';
 import { TriagePage } from './pages/TriagePage';
 
-type NavKey = 'overview' | 'explorer' | 'ingestion' | 'correlation' | 'policies' | 'anomalies' | 'triage';
+type NavKey = 'overview' | 'copilot' | 'explorer' | 'ingestion' | 'correlation' | 'policies' | 'anomalies' | 'triage';
 
 export function App() {
   const [workspaces, setWorkspaces] = useState<WorkspaceItem[]>([]);
@@ -78,6 +80,7 @@ export function App() {
 
   const navItems: { key: NavKey; label: string; icon: React.ReactNode }[] = [
     { key: 'overview', label: 'Executive Overview', icon: <LayoutDashboard size={16} /> },
+    { key: 'copilot', label: 'AI Analyst & Stats', icon: <MessageSquareText size={16} /> },
     { key: 'explorer', label: 'Access Path Explorer', icon: <GitBranch size={16} /> },
     { key: 'ingestion', label: 'Ingestion & Mapping', icon: <Database size={16} /> },
     { key: 'correlation', label: 'Correlation & Overrides', icon: <Link2 size={16} /> },
@@ -204,6 +207,19 @@ export function App() {
                   onNavigate={(target, focusId) => {
                     if (focusId) setFocusIdentityId(focusId);
                     setNav(target as NavKey);
+                  }}
+                />
+              )}
+              {nav === 'copilot' && (
+                <AnalyticsCopilotPage
+                  workspaceId={activeWsId}
+                  onInspectIdentity={(iid) => {
+                    setFocusIdentityId(iid);
+                    setNav('explorer');
+                  }}
+                  onLaunchWhatIfEdge={(eid) => {
+                    setFocusWhatIfEdgeId(eid);
+                    setNav('triage');
                   }}
                 />
               )}
